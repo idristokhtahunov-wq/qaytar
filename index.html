@@ -39,11 +39,11 @@
     <section class="listings-section" id="listings">
       <div class="section-heading">
         <div><p class="eyebrow">ДОБРО НАХОДИТ ДОРОГУ</p><h2>Последние объявления</h2></div>
-        <div class="tabs" role="group" aria-label="Тип объявления">
+        <fieldset class="tabs" aria-label="Тип объявления"></fieldset>
           <button class="tab active" data-type="all">Все</button>
           <button class="tab" data-type="lost">Потеряно</button>
           <button class="tab" data-type="found">Найдено</button>
-        </div>
+        </fieldset>
       </div>
       <div class="filters">
         <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Что ищем? Например, ключи" aria-label="Поиск по объявлениям"></label>
@@ -84,6 +84,6 @@
     </form>
   </dialog>
   <dialog id="detail-dialog"><div class="detail-content" id="detail-content"></div><button class="button button-dark detail-close" id="detail-close">Закрыть</button></dialog>
-  <script src="app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
