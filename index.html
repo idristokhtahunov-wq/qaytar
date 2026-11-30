@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Qaytar — сервис поиска потерянных и найденных вещей.">
+  <title>Qaytar — найдём вместе</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Qaytar — главная">Qaytar<span>.</span></a>
+    <nav><a href="#listings">Объявления</a><a href="#how">Как это работает</a></nav>
+    <button class="button button-dark" id="open-form">+ Разместить объявление</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ПОТЕРЯЛ? НАШЁЛ? ПОМОЖЕМ.</p>
+        <h1>Важные вещи<br>должны <em>возвращаться.</em></h1>
+        <p class="hero-text">Соединяем людей, чтобы потерянные вещи находили дорогу домой.</p>
+        <button class="button button-primary" id="hero-post">Разместить объявление <span>↗</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="art-card card-one">🔑<small>Ключи</small></div>
+        <div class="art-card card-two">🎒<small>Рюкзак</small></div>
+        <div class="art-card card-three">📱<small>Телефон</small></div>
+        <div class="art-note">Маленькая помощь<br>— большое дело <b>♥</b></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="О проекте">
+      <div><strong id="total-count">0</strong><span>объявлений</span></div>
+      <div><strong>1</strong><span>доброе дело за раз</span></div>
+      <div class="stats-message">Вместе возвращаем<br>вещам их владельцев.</div>
+    </section>
+
+    <section class="listings-section" id="listings">
+      <div class="section-heading">
+        <div><p class="eyebrow">ДОБРО НАХОДИТ ДОРОГУ</p><h2>Последние объявления</h2></div>
+        <div class="tabs" role="group" aria-label="Тип объявления">
+          <button class="tab active" data-type="all">Все</button>
+          <button class="tab" data-type="lost">Потеряно</button>
+          <button class="tab" data-type="found">Найдено</button>
+        </div>
+      </div>
+      <div class="filters">
+        <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Что ищем? Например, ключи" aria-label="Поиск по объявлениям"></label>
+        <select id="category-filter" aria-label="Категория">
+          <option value="">Все категории</option><option>Электроника</option><option>Документы</option><option>Аксессуары</option><option>Одежда</option><option>Другое</option>
+        </select>
+        <input id="city-filter" type="text" placeholder="Город" aria-label="Фильтр по городу">
+      </div>
+      <div class="listing-grid" id="listing-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>Объявлений пока нет. Попробуйте изменить поиск или добавьте первое объявление.</p>
+    </section>
+
+    <section class="how-section" id="how">
+      <p class="eyebrow">ПРОСТО И ПО-ДОБРОМУ</p><h2>Как это работает</h2>
+      <div class="how-grid">
+        <article><span>01</span><h3>Опубликуй</h3><p>Расскажи, что потерял или нашёл, и укажи место.</p></article>
+        <article><span>02</span><h3>Найди совпадение</h3><p>Ищи по названию, городу и категории вещи.</p></article>
+        <article><span>03</span><h3>Свяжись</h3><p>Напиши автору объявления и помоги вещи вернуться домой.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#">Qaytar<span>.</span></a><p>Хорошие люди помогают друг другу.</p><small>© 2026 Qaytar MVP</small></footer>
+
+  <dialog id="listing-dialog">
+    <form id="listing-form" class="modal-form">
+      <div class="modal-top"><div><p class="eyebrow">ПОМОГИ ВЕЩИ ВЕРНУТЬСЯ</p><h2>Новое объявление</h2></div><button type="button" class="close-button" id="close-form" aria-label="Закрыть">×</button></div>
+      <label>Тип объявления<select name="type" required><option value="lost">Потерял(а)</option><option value="found">Нашёл(ла)</option></select></label>
+      <label>Название вещи<input name="title" maxlength="70" required placeholder="Например, чёрный кошелёк"></label>
+      <label>Категория<select name="category" required><option value="">Выберите категорию</option><option>Электроника</option><option>Документы</option><option>Аксессуары</option><option>Одежда</option><option>Другое</option></select></label>
+      <label>Город и место<input name="city" maxlength="70" required placeholder="Например, Алматы, парк"></label>
+      <label>Дата<input name="date" type="date" required></label>
+      <label>Описание<textarea name="description" rows="3" maxlength="400" required placeholder="Опишите вещь и обстоятельства"></textarea></label>
+      <label>Контакт для связи<input name="contact" maxlength="100" required placeholder="Telegram, телефон или email"></label>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="button button-primary submit-button" type="submit">Опубликовать объявление</button>
+      <p class="privacy-note">Не указывайте пароли, коды и другие секретные данные.</p>
+    </form>
+  </dialog>
+  <dialog id="detail-dialog"><div class="detail-content" id="detail-content"></div><button class="button button-dark detail-close" id="detail-close">Закрыть</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
